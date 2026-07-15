@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Happy Birthday Vaanya</title>
+<style>
+body{margin:0;background:#0b0b12;color:#fff;font-family:Arial}
+header{text-align:center;padding:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:15px;padding:20px}
+.note{background:#202030;padding:18px;border-radius:12px;cursor:pointer;box-shadow:0 0 12px #7a5cff66}
+.section{margin:20px;background:#151520;padding:20px;border-radius:14px}
+label{display:block;padding:6px 0}
+#modal{display:none;position:fixed;inset:0;background:#0008;align-items:center;justify-content:center}
+#box{background:#1d1d2b;padding:22px;border-radius:14px;max-width:500px}
+button{padding:8px 14px}
+</style></head>
+<body>
+<header>
+<h1>🌙 Happy Birthday, Vaanya ✨</h1>
+<p>Open a note whenever your heart tells you to.</p>
+<audio controls loop>
+<source src="YOUR_MUSIC.mp3" type="audio/mpeg">
+Your browser does not support audio.
+</audio>
+<p><small>Replace <b>YOUR_MUSIC.mp3</b> with your favorite royalty-free or personally owned MP3 in the same folder.</small></p>
+</header>
+
+<div class="grid" id="notes"></div>
+
+<div class="section">
+<h2>📺 Anime Watchlist</h2>
+<label><input type="checkbox"> Your Name</label>
+<label><input type="checkbox"> A Silent Voice</label>
+<label><input type="checkbox"> Violet Evergarden</label>
+<label><input type="checkbox"> Horimiya</label>
+<label><input type="checkbox"> Fruits Basket</label>
+<label><input type="checkbox"> Frieren: Beyond Journey's End</label>
+<label><input type="checkbox"> Spy × Family</label>
+<label><input type="checkbox"> Weathering With You</label>
+<p><small>Your browser will remember the checkmarks while this page remains open. For permanent saving, the page could be extended to use local storage.</small></p>
+</div>
+
+<div id="modal"><div id="box"><h2 id="title"></h2><p id="msg"></p><button onclick="modal.style.display='none'">Close</button></div></div>
+
+<script>
+const items=[
+["Open when you're sad","Even the darkest nights end with sunrise."],
+["Open when you're happy","You deserve every smile."],
+["Open when you can't sleep","Tomorrow holds beautiful moments."],
+["Open when you doubt yourself","You're stronger than you think."],
+["Open on your birthday","Happy Birthday, Vaanya. I hope your year is filled with joy, peace, laughter and dreams coming true. 🎂💜"],
+["One last surprise","Never stop smiling. The world is brighter when you do. ✨"]
+];
+const c=document.getElementById("notes");
+items.forEach(i=>{
+ let d=document.createElement("div");
+ d.className="note"; d.textContent=i[0];
+ d.onclick=()=>{title.textContent=i[0];msg.textContent=i[1];modal.style.display="flex";}
+ c.appendChild(d);
+});
+</script>
+</body></html>
